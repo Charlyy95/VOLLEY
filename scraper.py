@@ -7,6 +7,13 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php"
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml",
+    "Accept-Language": "fr-FR,fr;q=0.9",
+    "Referer": "https://www.ffvbbeach.org/",
+}
 EQUIPES = [
     {
         "nom": "Volley Équipe SM-DEP",
@@ -81,7 +88,7 @@ VTIMEZONE = [
 
 def scrap_matches(params):
     try:
-        resp = requests.get(BASE_URL, params=params, timeout=15)
+        resp = requests.get(BASE_URL, params=params, headers=HEADERS, timeout=15)
         resp.raise_for_status()
     except requests.RequestException as e:
         print(f"Erreur réseau : {e}")
